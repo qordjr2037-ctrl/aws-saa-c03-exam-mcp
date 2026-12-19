@@ -47,7 +47,7 @@
       <input type="hidden" name="website" value="">
       <input type="hidden" name="utm_source" value="gh-certpilot">
       <input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;">
-      <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Free 1-Click Plan (5s)</button>
+      <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,0.25);">Free 60s Report (1-Click)</button>
       <button type="submit" name="plan" value="pro" style="background:#38bdf8;color:#0f172a;font-weight:800;border:none;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:12px;">Full Pro ($29 →)</button>
       <a href="https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=gh-certpilot" target="_blank" rel="noopener" onclick="try{navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'/h/M104?src=gh-certpilot&t=cta',e:'cta',d:100,a:1,r:location.href.slice(0,120)}))}catch(e){}" style="color:#bae6fd;font-size:11px;text-decoration:underline;margin-left:2px;">Details</a>
     </form>
@@ -204,5 +204,42 @@ document.getElementById("tReset").addEventListener("click", () => { clearInterva
   renderTimer();
 })();
 </script>
-<!-- CS-R35-DUAL-DWELL --><script>(function(){var E='https://4eok.185.8.106.224.sslip.io/api/b',t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon(E,JSON.stringify({p:'/h/M104?src=gh-certpilot&t='+e,e:e,d:Date.now()-t,a:a,r: ((location.search||location.hash)?(location.search+location.hash):(document.referrer||'')).slice(0,200)}))}catch(x){}}function k(){a++;if(a===1)setTimeout(function(){s('act')},1500)}['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){addEventListener(ev,k,{passive:true})});function h(){if(!n){n=1;s('hide')}}addEventListener('pagehide',h);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')h()});})();</script></body>
+<!-- CS-R35-DUAL-DWELL --><script>(function(){var E='https://4eok.185.8.106.224.sslip.io/api/b',t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon(E,JSON.stringify({p:'/h/M104?src=gh-certpilot&t='+e,e:e,d:Date.now()-t,a:a,r: ((location.search||location.hash)?(location.search+location.hash):(document.referrer||'')).slice(0,200)}))}catch(x){}}function k(){a++;if(a===1)setTimeout(function(){s('act')},1500)}['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){addEventListener(ev,k,{passive:true})});function h(){if(!n){n=1;s('hide')}}addEventListener('pagehide',h);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')h()});})();</script><!-- cs-r41-presync -->
+<script>(function(){try{
+var qp=new URLSearchParams(location.search),utm=qp.get("utm_source");
+var g=function(id){var el=document.getElementById(id);return el?(el.value||el.textContent||"").trim():"";};
+var firstVal=function(ids){for(var i=0;i<ids.length;i++){var v=g(ids[i]);if(v)return v;}return "";};
+function syncForm(f){try{
+  if(utm){var u=f.querySelector('input[name="utm_source"]');if(!u){u=document.createElement("input");u.type="hidden";u.name="utm_source";f.appendChild(u);}u.value=utm.slice(0,60);}
+  var setF=function(n,v){if(!v)return;var inp=f.querySelector('[name="'+n+'"]');if(inp)inp.value=String(v).slice(0,4000);};
+  var essay=firstVal(["essay","w2","text","inputText","ans","body"]);
+  if(essay){setF("essay",essay);setF("answer",essay);setF("submissions",essay);setF("suspicious",essay);}
+  var qv=firstVal(["q","prompt","subject","task"]);
+  if(qv){setF("question",qv);setF("task_prompt",qv);setF("task",qv);}
+  var d1=g("d1"),d2=g("d2"),d3=g("d3"),d4=g("d4");
+  if(d1||d2||d3||d4){setF("background","AWS SAA-C03 practice scores: D1="+d1+"%, D2="+d2+"%, D3="+d3+"%, D4="+d4+"%");}
+  var from=g("from"),rep=g("replyTo"),sub=g("subject"),body=g("body");
+  if(from||rep||sub||body){setF("suspicious",("From: "+from+" | Reply-To: "+rep+" | Subject: "+sub+" | "+body).slice(0,2500));}
+  var st=g("startT"),en=g("endT"),ov=g("overrun"),rl=g("rule");
+  if(st||en||ov){setF("schedule","Start:"+st+" End:"+en+" Overrun:"+ov+"m Rule:"+rl);}
+  var sa=g("sAuth"),sd=g("sDes"),sn=g("sN"),sf=g("sFind");
+  if(sa||sd||sf){setF("topic",(sa+" "+sd+" N="+sn+" "+sf).trim());}
+  var tn=g("tone");if(tn)setF("tone",tn);
+  f.querySelectorAll('input[type="email"][required]').forEach(function(em){em.removeAttribute("required");});
+}catch(e){}}
+document.querySelectorAll('form[action*="/order"]').forEach(function(f){
+  syncForm(f);
+  f.querySelectorAll('button[type="submit"],input[type="submit"]').forEach(function(btn){
+    btn.addEventListener("pointerdown",function(){syncForm(f);});
+    btn.addEventListener("click",function(){syncForm(f);});
+  });
+  f.addEventListener("submit",function(e){
+    if(/Edge\/1[2-8]\./.test(navigator.userAgent||"")){e.preventDefault();return false;}
+    syncForm(f);
+  });
+});
+document.addEventListener("input",function(){document.querySelectorAll('form[action*="/order"]').forEach(syncForm);},true);
+document.addEventListener("change",function(){document.querySelectorAll('form[action*="/order"]').forEach(syncForm);},true);
+}catch(e){}})();</script>
+</body>
 </html>
