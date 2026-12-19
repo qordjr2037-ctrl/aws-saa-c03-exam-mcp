@@ -100,7 +100,7 @@
       <div class="kpi"><div style="font-size:.8rem;color:var(--muted)">Top Leverage Domain</div><div id="kWeak" class="v" style="font-size:1.05rem">—</div></div>
     </div>
     <div id="diag" style="margin-top:14px;font-size:.93rem"></div>
-<div class="cs-r35-result-cta cs-mobile-1tap-cta" style="margin:12px 0;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #86efac;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div style="font-size:13px;color:#0f172a;line-height:1.4;"><strong>1-Tap Full 60s Free Report</strong> <span style="color:#15803d;font-weight:700;">· No Email · No Card</span><div style="font-size:12px;color:#475569;">Instant browser-delivered diagnostic using your current inputs.</div></div><button type="button" onclick="return window._cs1TapFreeSubmit(this,'gh-certpilot','M104')" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;min-height:42px;box-shadow:0 2px 6px rgba(22,163,74,.28);">Get Full 60s AWS SAA-C03 Study Plan Report →</button></div>
+<div class="cs-r35-result-cta cs-mobile-1tap-cta" style="margin:12px 0;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#f0fdf4,#ecfeff);border:1px solid #86efac;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div style="font-size:13px;color:#0f172a;line-height:1.4;"><strong>1-Tap Full 60s Free Report</strong> <span style="color:#15803d;font-weight:700;">· No Email · No Card</span><div style="font-size:12px;color:#475569;">Instant browser-delivered diagnostic using your current inputs.</div></div><button type="button" onclick="return window._cs1TapFreeSubmit(this,'gh-certpilot','M104')" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:13px;min-height:42px;box-shadow:0 2px 6px rgba(22,163,74,.28);">Get Full 60s AWS SAA-C03 Study Plan Report →</button><button type="button" data-cs-r50-pro-cta="1" onclick="return window._cs1TapProSubmit(this,'gh-certpilot','M104')" style="background:#0ea5e9;color:#ffffff;font-weight:800;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:13px;min-height:42px;box-shadow:0 2px 6px rgba(14,165,233,.28);">Instant Pro ($29 &rarr;)</button></div>
 
   </div>
 
@@ -214,6 +214,25 @@ document.getElementById("tReset").addEventListener("click", () => { clearInterva
   }
   calc(false);
   renderTimer();
+
+  window._cs1TapProSubmit = function(btn, src, hyp) {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/Edg\/(1[2-8])\./.test(ua)) return false;
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
+        p: '/h/' + hyp + '?src=' + src + '&t=use-result-pro',
+        r: document.referrer || location.search || location.hash || ''
+      }));
+    } catch (e) {}
+    var f = document.querySelector('#cs-express-bar form') || document.querySelector('form[action*="/order"]');
+    if (f) {
+      try { f.dispatchEvent(new Event('mousedown', {bubbles:true})); } catch(e) {}
+      var subBtn = f.querySelector('button[type="submit"][value="pro"]');
+      if (subBtn) { subBtn.click(); return false; }
+    }
+    window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-pro', '_blank');
+    return false;
+  };
 })();
 </script>
 <!-- CS-R35-DUAL-DWELL --><script>(function(){var E='https://4eok.185.8.106.224.sslip.io/api/b',t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon(E,JSON.stringify({p:'/h/M104?src=gh-certpilot&t='+e,e:e,d:Date.now()-t,a:a,r: ((location.search||location.hash)?(location.search+location.hash):(document.referrer||'')).slice(0,200)}))}catch(x){}}function k(){a++;if(a===1)setTimeout(function(){s('act')},1500)}['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){addEventListener(ev,k,{passive:true})});function h(){if(!n){n=1;s('hide')}}addEventListener('pagehide',h);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')h()});})();</script><!-- cs-r41-presync -->
