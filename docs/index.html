@@ -391,7 +391,7 @@ body{padding-bottom:74px!important}
           f.addEventListener(ev, function(){ syncForm(f); }, true);
         });
         f.addEventListener("submit", function(ev){
-          if(isSpoofEdge || (ev && ev.isTrusted === false) || !humanAct){
+          if(isSpoofEdge || navigator.webdriver || ((ev && ev.isTrusted === false) && (Date.now() - (window._cs1TapTrustedTs || 0) > 1500)) || !humanAct){
             if(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); }
             return false;
           }
