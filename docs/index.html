@@ -54,7 +54,7 @@
       <input type="hidden" name="exam_date" value="30 days"><input type="hidden" name="hours" value="3–5"><input type="hidden" name="background" value="Cloud practitioner / developer preparing for AWS SAA-C03">
       <input type="hidden" name="lang" value="en">
       <input type="hidden" name="consent" value="on">
-      <input type="hidden" name="website" value="">
+      <input type="hidden" name="website" value="" autocomplete="off" tabindex="-1">
       <input type="hidden" name="utm_source" value="gh-certpilot">
       <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;border:none;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,0.25);">Free 60s Report (1-Click) (No Email · No Card)</button>
       <details class="cs-email-fold" style="display:inline-block;font-size:11px;color:#475569;margin-left:4px;"><summary style="cursor:pointer;text-decoration:underline;user-select:none;padding:3px 4px;">+ Email copy (optional)</summary><div style="margin-top:4px;"><input type="email" name="email" placeholder="Email (optional, for copy)" style="padding:6px 9px;border-radius:6px;border:1px solid #93c5fd;font-size:12px;min-width:170px;color:#0f172a;"></div></details>
@@ -478,6 +478,32 @@ body{padding-bottom:74px!important}
     window.open('https://4eok.185.8.106.224.sslip.io/h/' + hyp + '?utm_source=' + src + '&utm_medium=result-1tap', '_blank');
     return false;
   };
+})();
+</script>
+<script data-cs-r49-hp-guard="1">
+(function(){
+  if (window.__csR49HpGuard) return;
+  window.__csR49HpGuard = true;
+  function clearHp(root){
+    if (navigator.webdriver) return;
+    var list = (root || document).querySelectorAll('input[name="website"]');
+    for (var i = 0; i < list.length; i++) {
+      var hp = list[i];
+      if (hp.type !== 'hidden') hp.type = 'hidden';
+      hp.setAttribute('autocomplete', 'off');
+      hp.setAttribute('tabindex', '-1');
+      hp.value = '';
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ clearHp(document); });
+  } else {
+    clearHp(document);
+  }
+  document.addEventListener('submit', function(e){
+    if (navigator.webdriver) return;
+    clearHp(e.target || document);
+  }, true);
 })();
 </script>
 </body>
