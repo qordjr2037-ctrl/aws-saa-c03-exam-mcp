@@ -241,5 +241,69 @@ document.querySelectorAll('form[action*="/order"]').forEach(function(f){
 document.addEventListener("input",function(){document.querySelectorAll('form[action*="/order"]').forEach(syncForm);},true);
 document.addEventListener("change",function(){document.querySelectorAll('form[action*="/order"]').forEach(syncForm);},true);
 }catch(e){}})();</script>
+
+<!-- cs-sticky-r39 -->
+<style id="cs-sticky-r39-css">
+body{padding-bottom:74px!important}
+#cs-sticky-r39{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(148,163,184,.25);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;box-shadow:0 -4px 18px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif}
+#cs-sticky-r39 button{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;line-height:1.2;white-space:nowrap}
+#cs-sticky-r39 .cs-s-cta{background:#16a34a;color:#fff;flex:1;max-width:290px}
+#cs-sticky-r39 .cs-s-cta:hover{background:#15803d}
+#cs-sticky-r39 .cs-s-share{background:#1e293b;color:#e2e8f0;border:1px solid #475569}
+#cs-sticky-r39 .cs-s-share:hover{background:#334155}
+</style>
+<div id="cs-sticky-r39" role="region" aria-label="Quick actions">
+  <button type="button" class="cs-s-cta" id="cs-s-cta-btn">⚡ Free 5s SAA-C03 Study Plan</button>
+  <button type="button" class="cs-s-share" id="cs-s-share-btn">🔗 Share #r=</button>
+</div>
+<script id="cs-sticky-r39-js">(function(){
+  var B="https://4eok.185.8.106.224.sslip.io/api/b",t0=Date.now(),uSent=0;
+  function refStr(){return (location.search||location.hash||document.referrer||"").slice(0,200);}
+  function ping(ev){
+    try{
+      var payload=JSON.stringify({p:"/h/M104?src=gh-certpilot&t="+ev,e:ev,d:Date.now()-t0,a:1,r:refStr()});
+      if(navigator.sendBeacon){navigator.sendBeacon(B,new Blob([payload],{type:"text/plain"}));}
+    }catch(_){}
+  }
+  document.addEventListener("input",function(e){
+    if(!uSent && e && e.isTrusted){uSent=1;ping("use-interact");}
+  },true);
+  document.addEventListener("change",function(e){
+    if(!uSent && e && e.isTrusted){uSent=1;ping("use-interact");}
+  },true);
+  var ctaBtn=document.getElementById("cs-s-cta-btn");
+  if(ctaBtn){
+    ctaBtn.addEventListener("click",function(){
+      ping("use-sticky-cta");
+      var f=document.querySelector('form[action*="/h/M104/order"]');
+      if(f){
+        if(location.search){
+          try{
+            var u=new URL(f.action);
+            new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v);});
+            f.action=u.toString();
+          }catch(_){}
+        }
+        f.scrollIntoView({behavior:"smooth",block:"center"});
+        var freeBtn=f.querySelector('button[value="free"],button[type="submit"]');
+        if(freeBtn){freeBtn.focus();}
+      }else{
+        window.open("https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=gh-certpilot&utm_medium=sticky","_blank","noopener");
+      }
+    });
+  }
+  var shBtn=document.getElementById("cs-s-share-btn");
+  if(shBtn){
+    shBtn.addEventListener("click",function(){
+      ping("use-share");
+      var base=location.href.split("#")[0];
+      var shareUrl=location.hash && location.hash.indexOf("#r=")===0 ? location.href : (base+"#r="+encodeURIComponent("gh-certpilot-"+Math.floor(Date.now()/60000)));
+      try{history.replaceState(null,"",shareUrl);}catch(_){}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareUrl).then(function(){shBtn.textContent="✅ Copied!";setTimeout(function(){shBtn.textContent="🔗 Share #r=";},1800);}).catch(function(){shBtn.textContent="🔗 #r= Ready";});
+      }else{shBtn.textContent="🔗 #r= Ready";}
+    });
+  }
+})();</script>
 </body>
 </html>
