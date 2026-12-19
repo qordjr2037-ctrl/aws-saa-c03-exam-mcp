@@ -1,3 +1,12 @@
+# Free AWS SAA-C03 Exam Score Calculator (100–1000), 4-Domain Gap Analyzer & Study Planner (Web Tool + MCP)
+
+> **[Launch Free 5-Second Browser AWS SAA-C03 Calculator (No Login)](https://qordjr2037-ctrl.github.io/aws-saa-c03-exam-mcp/?src=gh-readme)** — Convert practice scores to AWS's 100–1000 scaled score (passing 720), pinpoint weak domains (Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20%), and build a study plan (free alternative to Tutorials Dojo / Whizlabs).
+
+- **Try 1 Free 5-Second Custom SAA-C03 Study Plan:** [CertPilot Express](https://4eok.185.8.106.224.sslip.io/h/M104?src=gh-readme&utm_source=gh-readme&utm_medium=readme-cta)
+- **Live Free Web Tool:** https://qordjr2037-ctrl.github.io/aws-saa-c03-exam-mcp/?src=gh-readme
+
+---
+
 # AWS SAA-C03 Exam Score & Architecture Coach (MCP Server)
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-active-brightgreen)](https://registry.modelcontextprotocol.io/v0/servers?search=aws-saa-c03-exam-mcp)
