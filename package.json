@@ -1,0 +1,27 @@
+{
+  "name": "aws-saa-c03-exam-mcp",
+  "version": "1.0.0",
+  "description": "Offline AWS Solutions Architect Associate (SAA-C03) score calculator, 4-domain gap analyzer, study planner & architecture scenario helper MCP server.",
+  "license": "MIT",
+  "bin": {
+    "aws-saa-c03-exam-mcp": "./bin/aws-saa-c03-exam-mcp.js"
+  },
+  "scripts": {
+    "start": "node ./bin/aws-saa-c03-exam-mcp.js",
+    "test": "node ./test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "aws",
+    "aws-saa",
+    "saa-c03",
+    "aws-certification",
+    "solutions-architect",
+    "exam-prep",
+    "claude-desktop",
+    "mcpb"
+  ]
+}

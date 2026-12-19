@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "aws-saa-c03-exam-mcp",
+  "display_name": "AWS SAA-C03 Exam Score & Architecture Coach",
+  "version": "1.0.0",
+  "description": "Offline AWS Solutions Architect Associate (SAA-C03) 4-domain score calculator, study planner, and architecture scenario coach.",
+  "author": {
+    "name": "CertPilot",
+    "url": "https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=mcp-registry&utm_medium=mcpb"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/aws-saa-c03-exam-mcp"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/aws-saa-c03-exam-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/aws-saa-c03-exam-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_aws_saa_c03",
+      "description": "Calculate AWS SAA-C03 estimated scaled score (100-1000, pass 720), gap analysis, and highest-leverage domain to study next."
+    },
+    {
+      "name": "build_saa_c03_study_plan",
+      "description": "Generate a weighted AWS SAA-C03 study schedule by days until exam, weekly hours, and weak domains."
+    },
+    {
+      "name": "diagnose_saa_c03_scenario",
+      "description": "Map an AWS SAA-C03 exam scenario or architecture requirement to the right AWS pattern, services, and exam distractors to avoid."
+    }
+  ]
+}
