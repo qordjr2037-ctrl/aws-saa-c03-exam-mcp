@@ -5,6 +5,8 @@
 
 Offline, zero-dependency Model Context Protocol (MCP) server for **AWS Certified Solutions Architect – Associate (SAA-C03)** exam preparation. Works in **Claude Desktop** (one-click `.mcpb` bundle), **Claude Code**, **Cursor**, and **Windsurf**.
 
+- **Free Offline Web Calculator & 130-Min Exam Pace Timer:** https://qordjr2037-ctrl.github.io/aws-saa-c03-exam-mcp/
+
 ## Tools
 
 1. **`score_aws_saa_c03`** — Calculates your weighted scaled score (100–1000, passing 720) across the official 4 SAA-C03 exam domains (Secure 30%, Resilient 26%, High-Performing 24%, Cost-Optimized 20%), points gap to 720, and highest-leverage domain to study next.

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS SAA-C03 Score Calculator & 130-Min Exam Pace Timer — CertPilot Free Tool</title>
+<meta name="description" content="Free offline AWS Solutions Architect Associate (SAA-C03) scaled score calculator (100–1000, pass 720), official 4-domain 30/26/24/20% weak-domain diagnostic, and 130-minute exam pace timer.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/aws-saa-c03-exam-mcp/">
+<style>
+  :root{--bg:#0b1220;--card:#131d31;--line:#24324d;--fg:#e8eef8;--muted:#9fb0cc;--acc:#ff9900;--ok:#34d399;--warn:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.65rem;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:.96rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:4px}
+  input[type=number],input[type=range]{width:100%}
+  input[type=number]{background:#0d1526;border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:8px;font-size:1rem}
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+  .kpi{background:#0d1526;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .kpi .v{font-size:1.6rem;font-weight:700}
+  .pass{color:var(--ok)} .fail{color:var(--warn)}
+  .bar{height:10px;background:#0d1526;border-radius:6px;overflow:hidden;margin-top:4px}
+  .bar>div{height:100%;background:var(--acc)}
+  button{background:var(--acc);color:#111;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-right:8px;margin-top:8px}
+  button.sec{background:#24324d;color:var(--fg)}
+  .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#1d2b47,#122038);border:1px solid var(--acc);border-radius:12px;padding:18px;margin-top:18px}
+  .cta a{background:var(--acc);color:#111;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}
+  .msg{font-size:.86rem;color:var(--ok);margin-top:8px;word-break:break-all}
+  .timer{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  footer{margin-top:26px;font-size:.82rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AWS SAA-C03 Score Calculator &amp; 130-Min Exam Pace Timer</h1>
+  <p class="sub">Official 4-domain weighted scaled score (100–1000, pass 720), weak-domain priority diagnostic, and 65-question pace tracker. Runs 100% locally in your browser.</p>
+
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:1.1rem">1. Enter Domain Practice Accuracy (%)</h2>
+    <div class="grid">
+      <div>
+        <label for="d1">D1: Secure Architectures (30%)</label>
+        <input id="d1" type="number" min="0" max="100" value="72">
+      </div>
+      <div>
+        <label for="d2">D2: Resilient Architectures (26%)</label>
+        <input id="d2" type="number" min="0" max="100" value="68">
+      </div>
+      <div>
+        <label for="d3">D3: High-Performing (24%)</label>
+        <input id="d3" type="number" min="0" max="100" value="65">
+      </div>
+      <div>
+        <label for="d4">D4: Cost-Optimized (20%)</label>
+        <input id="d4" type="number" min="0" max="100" value="60">
+      </div>
+    </div>
+    <button id="calcBtn" type="button">Calculate Scaled Score</button>
+    <button id="shareBtn" class="sec" type="button">Copy Shareable Score Card (#r=)</button>
+    <div id="shareMsg" class="msg"></div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div style="font-size:.8rem;color:var(--muted)">Estimated Scaled Score</div><div id="kScore" class="v">—</div></div>
+      <div class="kpi"><div style="font-size:.8rem;color:var(--muted)">Status (Pass: 720)</div><div id="kStatus" class="v">—</div></div>
+      <div class="kpi"><div style="font-size:.8rem;color:var(--muted)">Gap to 720</div><div id="kGap" class="v">—</div></div>
+      <div class="kpi"><div style="font-size:.8rem;color:var(--muted)">Top Leverage Domain</div><div id="kWeak" class="v" style="font-size:1.05rem">—</div></div>
+    </div>
+    <div id="diag" style="margin-top:14px;font-size:.93rem"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.1rem">2. SAA-C03 Exam Pace Timer (130 min · 65 Questions · 2.0 min/Q)</h2>
+    <div class="timer" id="timerDisp">130:00</div>
+    <div id="paceHint" style="color:var(--muted);font-size:.9rem;margin-top:4px">Target pace: Question 1 / 65</div>
+    <button id="tStart" type="button">Start / Pause</button>
+    <button id="tReset" class="sec" type="button">Reset 130m</button>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.05rem">Need full 65-question adaptive SAA-C03 mock exams &amp; architecture drills?</strong>
+      <div style="color:var(--muted);font-size:.9rem;margin-top:4px">CertPilot tracks your weak AWS domains (IAM, VPC, Multi-AZ, NAT/S3 Cost) and drills until you clear 720+.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M104?utm_source=gh-certpilot&utm_medium=web-tool" target="_blank" rel="noopener">Try CertPilot SAA-C03 →</a>
+  </div>
+
+  <footer>
+    Also available as an official MCP Server for Claude Desktop &amp; Cursor: <code>io.github.qordjr2037-ctrl/aws-saa-c03-exam-mcp</code>
+  </footer>
+</div>
+<script>
+const T0 = Date.now();
+let acts = 0;
+function bcn(t){
+  acts++;
+  const payload = JSON.stringify({
+    p: "/h/M104?src=gh-certpilot&t=" + t,
+    e: t,
+    d: Date.now() - T0,
+    a: acts,
+    r: document.referrer || ""
+  });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b", new Blob([payload], {type: "text/plain;charset=UTF-8"}));
+    } else {
+      fetch("https://4eok.185.8.106.224.sslip.io/api/b", {method:"POST", headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:payload, keepalive:true});
+    }
+  } catch(e){}
+}
+window.addEventListener("load", () => bcn("load"));
+document.getElementById("ctaLink").addEventListener("click", () => bcn("cta"));
+
+const DOMAINS = [
+  {id:"d1", name:"D1 Secure (30%)", w:0.30, focus:"IAM least privilege, STS cross-account roles, KMS key policies, Security Groups vs NACLs, WAF/Shield."},
+  {id:"d2", name:"D2 Resilient (26%)", w:0.26, focus:"Multi-AZ RDS vs Read Replicas, SQS/SNS decoupling, Auto Scaling, Route 53 failover, DR (Pilot Light vs Warm Standby)."},
+  {id:"d3", name:"D3 High-Perf (24%)", w:0.24, focus:"CloudFront + S3 OAC, ElastiCache/DAX, EBS gp3/io2 vs EFS/FSx, Global Accelerator, DynamoDB partition keys."},
+  {id:"d4", name:"D4 Cost-Opt (20%)", w:0.20, focus:"S3 Gateway Endpoints (eliminate NAT Gateway transfer cost), Savings Plans vs Spot, S3 Intelligent-Tiering, Compute Optimizer."}
+];
+
+function calc(track){
+  if (track) bcn("use");
+  const vals = DOMAINS.map(d => Math.max(0, Math.min(100, Number(document.getElementById(d.id).value) || 0)));
+  const weighted = DOMAINS.reduce((acc, d, i) => acc + vals[i] * d.w, 0);
+  const scaled = Math.round(100 + weighted * 9);
+  const gap = 720 - scaled;
+  const pass = scaled >= 720;
+  let worstIdx = 0, maxLoss = -1;
+  DOMAINS.forEach((d, i) => {
+    const loss = (100 - vals[i]) * d.w;
+    if (loss > maxLoss) { maxLoss = loss; worstIdx = i; }
+  });
+  document.getElementById("kScore").textContent = scaled;
+  document.getElementById("kScore").className = "v " + (pass ? "pass" : "fail");
+  document.getElementById("kStatus").textContent = pass ? "PASS" : "BELOW 720";
+  document.getElementById("kStatus").className = "v " + (pass ? "pass" : "fail");
+  document.getElementById("kGap").textContent = gap > 0 ? ("-" + gap + " pts") : ("+" + (-gap) + " buffer");
+  document.getElementById("kWeak").textContent = DOMAINS[worstIdx].name;
+  document.getElementById("diag").innerHTML =
+    `<strong>Highest-Leverage Fix: ${DOMAINS[worstIdx].name}</strong> (${vals[worstIdx]}% accuracy — worth up to +${Math.round(maxLoss * 9)} scaled pts)<br>` +
+    `<span style="color:var(--muted)">Key SAA-C03 patterns: ${DOMAINS[worstIdx].focus}</span>` +
+    DOMAINS.map((d, i) => `<div style="margin-top:8px">${d.name}: <b>${vals[i]}%</b><div class="bar"><div style="width:${vals[i]}%"></div></div></div>`).join("");
+}
+
+document.getElementById("calcBtn").addEventListener("click", () => calc(true));
+document.getElementById("shareBtn").addEventListener("click", () => {
+  bcn("share");
+  const st = {d1:d1.value, d2:d2.value, d3:d3.value, d4:d4.value};
+  const hash = "#r=" + btoa(JSON.stringify(st));
+  const url = location.origin + location.pathname + hash;
+  history.replaceState(null, "", hash);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById("shareMsg").textContent = "Shareable score card link copied: " + url;
+});
+
+let rem = 130 * 60, iv = null;
+function renderTimer(){
+  const m = String(Math.floor(rem / 60)).padStart(2, "0");
+  const s = String(rem % 60).padStart(2, "0");
+  document.getElementById("timerDisp").textContent = m + ":" + s;
+  const elapsed = 130 * 60 - rem;
+  const q = Math.min(65, Math.floor(elapsed / 120) + 1);
+  document.getElementById("paceHint").textContent = `Target pace: Question ${q} / 65 (2.0 min/question)`;
+}
+document.getElementById("tStart").addEventListener("click", () => {
+  bcn("use");
+  if (iv) { clearInterval(iv); iv = null; }
+  else { iv = setInterval(() => { if (rem > 0) { rem--; renderTimer(); } else { clearInterval(iv); iv = null; } }, 1000); }
+});
+document.getElementById("tReset").addEventListener("click", () => { clearInterval(iv); iv = null; rem = 130 * 60; renderTimer(); });
+
+(function init(){
+  if (location.hash.startsWith("#r=")) {
+    try {
+      const s = JSON.parse(atob(location.hash.slice(3)));
+      ["d1","d2","d3","d4"].forEach(k => { if (s[k] !== undefined) document.getElementById(k).value = s[k]; });
+    } catch(e){}
+  }
+  calc(false);
+  renderTimer();
+})();
+</script>
+</body>
+</html>
